@@ -445,7 +445,7 @@ export function loginFormHandler(modal) {
 				roomInput.focus()
 			}			if (btn) {
 				btn.disabled = false;
-				btn.innerText = t('ui.enter', 'ENTER')
+				btn.innerText = t('ui.enter', 'Enter')
 			}
 			return
 		}		if (btn) {
@@ -455,10 +455,30 @@ export function loginFormHandler(modal) {
 		window.joinRoom(userName, roomName, password, modal, function(success) {
 			if (!success && btn) {
 				btn.disabled = false;
-				btn.innerText = 'ENTER'
+				btn.innerText = t('ui.enter', 'Enter')
 			}
 		})
 	}
+}
+
+// 默认房间号
+// Default room number
+const DEFAULT_ROOM_NUMBER = '9527';
+
+// 常见中文姓氏
+// Common Chinese surnames
+const CN_SURNAMES = ['赵', '钱', '孙', '李', '周', '吴', '郑', '王', '冯', '陈', '褚', '卫', '蒋', '沈', '韩', '杨', '朱', '秦', '尤', '许', '何', '吕', '施', '张', '孔', '曹', '严', '华', '金', '魏', '陶', '姜', '戚', '谢', '邹', '喻', '柏', '水', '窦', '章', '云', '苏', '潘', '葛', '奚', '范', '彭', '郎', '鲁', '韦', '昌', '马', '苗', '凤', '花', '方', '俞', '任', '袁', '柳', '酆', '鲍', '史', '唐', '费', '廉', '岑', '薛', '雷', '贺', '倪', '汤', '滕', '殷', '罗', '毕', '郝', '邬', '安', '常', '乐', '于', '时', '傅', '皮', '卞', '齐', '康', '伍', '余', '元', '卜', '顾', '孟', '平', '黄', '和', '穆', '萧', '尹', '姚', '邵', '湛', '汪', '祁', '毛', '禹', '狄', '米', '贝', '明', '臧', '计', '伏', '成', '戴', '谈', '宋', '茅', '庞', '熊', '纪', '舒', '屈', '项', '祝', '董', '梁'];
+
+// 常见中文名字（单字）
+// Common Chinese given name characters
+const CN_GIVEN_NAMES = ['伟', '芳', '娜', '敏', '静', '丽', '强', '磊', '军', '洋', '勇', '艳', '杰', '娟', '涛', '明', '超', '秀', '霞', '平', '刚', '桂', '英', '华', '斌', '鹏', '飞', '玲', '婷', '波', '辉', '宇', '宁', '建国', '建华', '建军', '建平', '志强', '志明', '志华', '小明', '小红', '小芳', '小敏', '小静', '俊杰', '俊豪', '俊辉', '俊宇', '思远', '思源', '思雨', '思琪', '梓涵', '梓萱', '子轩', '子涵', '浩然', '浩宇', '宇航', '雨泽', '博文', '博远', '雅婷', '雅琪', '雅静', '若汐', '若彤', '佳怡', '佳琪', '欣怡', '欣然', '梦琪', '梦瑶', '紫涵', '紫萱', '诗涵', '诗琪', '语桐', '语嫣', '晨曦', '晨阳', '旭东', '旭辉'];
+
+// 生成一个随机中文名
+// Generate a random Chinese name
+function randomChineseName() {
+	const surname = CN_SURNAMES[Math.floor(Math.random() * CN_SURNAMES.length)];
+	const given = CN_GIVEN_NAMES[Math.floor(Math.random() * CN_GIVEN_NAMES.length)];
+	return surname + given;
 }
 
 // 生成登录表单HTML
@@ -466,24 +486,24 @@ export function loginFormHandler(modal) {
 export function generateLoginForm(isModal = false) {
 	const idPrefix = isModal ? '-modal' : '';
 	return `		<div class="input-group">
-			<input id="userName${idPrefix}" type="text" autocomplete="username" required minlength="1" maxlength="15" placeholder="">
+			<input id="userName${idPrefix}" type="text" autocomplete="username" required minlength="1" maxlength="15" placeholder="" value="${randomChineseName()}">
 			<label for="userName${idPrefix}" class="floating-label">${t('ui.username', 'Username')}</label>
 		</div>
 		<div class="input-group">
-			<input id="roomName${idPrefix}" type="text" required minlength="1" maxlength="15" placeholder="">
-			<label for="roomName${idPrefix}" class="floating-label">${t('ui.node_name', 'Node Name')}</label>
+			<input id="roomName${idPrefix}" type="text" required minlength="1" maxlength="15" placeholder="" value="${DEFAULT_ROOM_NUMBER}">
+			<label for="roomName${idPrefix}" class="floating-label">${t('ui.node_name', 'Room Number')}</label>
 		</div>
 		<div class="input-group">
 			<input id="password${idPrefix}" type="password" autocomplete="${isModal ? 'off' : 'current-password'}" minlength="1" maxlength="15" placeholder="">
-			<label for="password${idPrefix}" class="floating-label">${t('ui.node_password', 'Node Password')} <span class="optional">${t('ui.optional', '(optional)')}</span></label>
+			<label for="password${idPrefix}" class="floating-label">${t('ui.node_password', 'Password')} <span class="optional">${t('ui.optional', '(optional)')}</span></label>
 		</div>
-		<button type="submit" class="login-btn">${t('ui.enter', 'ENTER')}</button>
+		<button type="submit" class="login-btn">${t('ui.enter', 'Enter')}</button>
 	`;
 }
 export function openLoginModal() {
 	const modal = document.createElement('div');
 	modal.className = 'login-modal';
-	modal.innerHTML = `<div class="login-modal-bg"></div><div class="login-modal-card"><button class="login-modal-close login-modal-close-abs">&times;</button><h1>${t('ui.enter_node', 'Enter a Node')}</h1><form id="login-form-modal">${generateLoginForm(true)}</form></div>`;
+	modal.innerHTML = `<div class="login-modal-bg"></div><div class="login-modal-card"><button class="login-modal-close login-modal-close-abs">&times;</button><h1>${t('ui.enter_node', 'Enter Chat Room')}</h1><form id="login-form-modal">${generateLoginForm(true)}</form></div>`;
 	document.body.appendChild(modal);
 	modal.querySelector('.login-modal-close').onclick = () => modal.remove();
 	preventSpaceInput(modal.querySelector('#userName-modal'));
